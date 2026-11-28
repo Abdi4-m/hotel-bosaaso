@@ -1,6 +1,6 @@
 const prisma = require("../lib/prisma");
 const { parseId } = require("../utils/parseId");
-const FOOD_CATEGORIES = new Set(["BREAKFAST", "LUNCH", "DINNER"]);
+const FOOD_CATEGORIES = new Set(["BREAKFAST", "LUNCH", "DINNER", "DRINKS"]);
 
 function validateFood(body, partial = false) {
   const fields = ["title", "description", "image"];
@@ -18,7 +18,7 @@ function validateFood(body, partial = false) {
   if (body.category !== undefined && body.category !== "" && (
     typeof body.category !== "string" || !FOOD_CATEGORIES.has(body.category.trim().toUpperCase())
   )) {
-    return "category must be Breakfast, Lunch, or Dinner";
+    return "category must be Breakfast, Lunch, Dinner, or Drinks";
   }
   return null;
 }
@@ -40,7 +40,7 @@ async function listFoods(req, res) {
   if (req.query.category !== undefined && req.query.category !== "All") {
     const category = typeof req.query.category === "string" ? req.query.category.trim().toUpperCase() : "";
     if (!FOOD_CATEGORIES.has(category)) {
-      return res.status(400).json({ error: "category must be Breakfast, Lunch, or Dinner" });
+      return res.status(400).json({ error: "category must be Breakfast, Lunch, Dinner, or Drinks" });
     }
     const title = category[0] + category.slice(1).toLowerCase();
     where = {
